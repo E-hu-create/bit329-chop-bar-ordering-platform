@@ -1,0 +1,50 @@
+name: User Story
+description: Create a value-ordered user story with acceptance criteria and area labels.
+title: "[Story]: "
+labels: ["area-ui"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User Story
+      description: Write in the format "As a [role], I want [capability], so that [outcome]."
+      placeholder: |
+        As a student,
+        I want to view today's available chop bar meals and prices before walking to the chop bar,
+        so that I do not queue for sold-out dishes.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Add testable Given / When / Then checklist items.
+      placeholder: |
+        - [ ] Given ..., when ..., then ...
+        - [ ] Given ..., when ..., then ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary Area / Risk
+      description: Select the primary area or risk tag for filtering.
+      options:
+        - area-ui
+        - area-api
+        - area-db
+        - risk-high
+        - needs-design
+    validations:
+      required: true
+
+  - type: input
+    id: estimate
+    attributes:
+      label: Estimate Placeholder
+      description: Enter an estimate placeholder or story point value (e.g., EST-2 or 3).
+      placeholder: "EST-2"
+    validations:
+      required: true
