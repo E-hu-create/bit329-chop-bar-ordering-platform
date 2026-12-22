@@ -62,7 +62,7 @@ else {
     const orders = readOrders();
     const r = placeOrder({
       cart: JSON.parse(localStorage.getItem('cart') || '{}'),
-      items: withSoldOut(todaysMenu(MENU, today()), readSoldOut()),
+      items: menuToday(), // current prices (S9) and sold-out toggles (S2)
       orders, day: today(),
       slot: (box.querySelector('input[name=slot]:checked') || {}).value,
     });

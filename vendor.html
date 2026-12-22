@@ -3,37 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chop Bar — Vendor: Sold out</title>
+  <title>Chop Bar — Vendor: Today's menu</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 0; background: #f2f4f3; color: #222; }
     header { background: #b5451b; color: #fff; padding: 16px 20px; }
     header h1 { margin: 0; font-size: 1.4rem; }
+    h2 { font-size: 1.1rem; margin: 0 0 10px; }
     ul { list-style: none; margin: 0; padding: 20px; display: grid; gap: 10px; }
-    li { background: #fff; border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 1px 3px #0002; }
-    button { min-width: 110px; min-height: 44px; border: 0; border-radius: 6px; font-size: 1rem; cursor: pointer; background: #2e7d32; color: #fff; }
+    li { background: #fff; border-radius: 10px; padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; box-shadow: 0 1px 3px #0002; }
+    li .name { flex: 1 1 100%; font-weight: 600; }
+    .price-edit input { width: 6em; min-height: 40px; font-size: 1rem; }
+    button { min-width: 96px; min-height: 44px; border: 0; border-radius: 6px; font-size: 1rem; cursor: pointer; background: #2e7d32; color: #fff; }
     button[aria-pressed="true"] { background: #c62828; }
+    button.remove { background: #fff; color: #c62828; border: 1px solid #c62828; }
+    form { background: #fff; margin: 0 20px 20px; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px #0002; display: grid; gap: 10px; }
+    form label { display: grid; gap: 4px; }
+    form input { min-height: 40px; font-size: 1rem; }
+    #vendor-msg { margin: 0 20px 20px; font-weight: 600; }
+    #vendor-msg.error { color: #c62828; }
+    #vendor-msg.ok { color: #2e7d32; }
   </style>
 </head>
 <body>
-  <header><h1>Mark meals sold out</h1></header>
-  <!-- shortcut: no vendor login until S8 (sign-up and login); anyone with this link can toggle. -->
+  <header><h1>Today's menu</h1></header>
+  <!-- shortcut: no vendor login until S8 (sign-up and login); anyone with this link can edit the menu. -->
   <ul id="vendor"></ul>
+  <p id="vendor-msg" role="alert"></p>
+  <form id="add-meal" novalidate>
+    <h2>Add a meal</h2>
+    <label>Meal name <input name="name" autocomplete="off"></label>
+    <label>Price (GH₵) <input name="price" type="number" step="0.5" inputmode="decimal"></label>
+    <label>Photo <input name="photo" type="file" accept="image/*"></label>
+    <button>Add meal</button>
+  </form>
   <script src="menu-data.js"></script>
   <script src="menu.js"></script>
-  <script>
-    // S2: one tap toggles a meal between Available and Sold out.
-    const list = document.getElementById('vendor');
-    list.innerHTML = withSoldOut(MENU.items, readSoldOut()).map(m => `
-      <li><span>${esc(m.name)}</span>
-        <button aria-pressed="${m.soldOut}" data-id="${esc(m.id)}">${m.soldOut ? 'Sold out' : 'Available'}</button></li>`).join('');
-    list.addEventListener('click', e => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      const soldOut = b.getAttribute('aria-pressed') !== 'true';
-      localStorage.setItem('soldOut', JSON.stringify({ ...readSoldOut(), [b.dataset.id]: soldOut }));
-      b.setAttribute('aria-pressed', soldOut);
-      b.textContent = soldOut ? 'Sold out' : 'Available';
-    });
-  </script>
+  <script src="vendor.js"></script>
 </body>
 </html>
