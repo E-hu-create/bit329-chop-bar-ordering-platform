@@ -51,5 +51,7 @@ else {
     if (b) save(setQty(cart, b.dataset.qty, (cart[b.dataset.qty] || 0) + Number(b.dataset.step)),
       `button[data-qty="${b.dataset.qty}"][data-step="${b.dataset.step}"]`);
   });
+  // S4 empties the cart after an order is placed.
+  addEventListener('cart-changed', () => { cart = JSON.parse(localStorage.getItem('cart') || '{}'); drawCart(); });
   drawCart();
 }

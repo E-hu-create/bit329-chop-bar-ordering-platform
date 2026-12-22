@@ -27,14 +27,23 @@
     .qty output { min-width: 2ch; text-align: center; }
     .line-total { min-width: 9ch; text-align: right; }
     .total { text-align: right; font-size: 1.1rem; }
+    #checkout-box { background: #fff; margin: 0 20px 20px; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px #0002; }
+    #checkout-box h2 { font-size: 1.1rem; margin: 0 0 10px; }
+    #checkout-box fieldset { border: 0; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+    #checkout-box legend { margin-bottom: 8px; }
+    .slot { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 1px solid #ccc; border-radius: 6px; }
+    .slot.full { color: #777; background: #f4f4f4; }
+    #order-msg { color: #c62828; margin: 10px 0 0; }
   </style>
 </head>
 <body>
   <header><h1>Today's Chop Bar Menu</h1></header>
   <main id="menu" aria-live="polite"></main>
   <section id="cart" aria-live="polite" aria-label="Your cart"></section>
+  <section id="checkout-box" aria-label="Checkout" tabindex="-1" hidden></section>
   <script src="menu-data.js"></script>
   <script src="menu.js"></script>
   <script src="cart.js"></script>
+  <script src="order.js"></script>
 </body>
 </html>
