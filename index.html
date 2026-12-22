@@ -18,12 +18,23 @@
     button { width: 100%; padding: 8px; border: 0; border-radius: 6px; background: #2e7d32; color: #fff; font-size: 1rem; cursor: pointer; }
     button:disabled { background: #999; cursor: not-allowed; }
     .empty { grid-column: 1 / -1; text-align: center; font-size: 1.1rem; padding: 40px; }
+    #cart { background: #fff; margin: 0 20px 20px; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px #0002; }
+    #cart h2 { font-size: 1.1rem; margin: 0 0 10px; }
+    #cart ul { list-style: none; margin: 0; padding: 0; }
+    #cart li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid #eee; }
+    .qty { display: flex; align-items: center; gap: 8px; }
+    .qty button { width: 44px; height: 44px; padding: 0; font-size: 1.3rem; }
+    .qty output { min-width: 2ch; text-align: center; }
+    .line-total { min-width: 9ch; text-align: right; }
+    .total { text-align: right; font-size: 1.1rem; }
   </style>
 </head>
 <body>
   <header><h1>Today's Chop Bar Menu</h1></header>
   <main id="menu" aria-live="polite"></main>
+  <section id="cart" aria-live="polite" aria-label="Your cart"></section>
   <script src="menu-data.js"></script>
   <script src="menu.js"></script>
+  <script src="cart.js"></script>
 </body>
 </html>
