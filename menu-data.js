@@ -1,6 +1,6 @@
 // Today's menu as published by the vendor. S9 (vendor edits menu) will replace this file with real data.
 const MENU = {
-  date: '2026-12-21',
+  date: new Date().toLocaleDateString('en-CA'), // demo data counts as published today until S9
   items: [
     { id: 'waakye', name: 'Waakye with egg and gari', price: 20, photo: '🍛', soldOut: false },
     { id: 'banku', name: 'Banku with tilapia', price: 45, photo: '🐟', soldOut: false },

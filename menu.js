@@ -21,5 +21,23 @@ function renderMenu(el, items) {
     </article>`).join('');
 }
 
-if (typeof module !== 'undefined') module.exports = { todaysMenu };
-else renderMenu(document.getElementById('menu'), todaysMenu(MENU, new Date().toLocaleDateString('en-CA')));
+// S2: the vendor's sold-out toggles ({ mealId: true/false }) override the published menu.
+function withSoldOut(items, soldOut) {
+  return items && items.map(m => (m.id in soldOut ? { ...m, soldOut: soldOut[m.id] } : m));
+}
+
+// shortcut: sold-out state lives in this browser's localStorage, so only pages in the same browser see it; move it to the API once the backend exists.
+const readSoldOut = () => JSON.parse(localStorage.getItem('soldOut') || '{}');
+
+if (typeof module !== 'undefined') module.exports = { todaysMenu, withSoldOut };
+else if (document.getElementById('menu')) {
+  let shown = '';
+  // Re-check every 5 s (AC: within 10 s), but only redraw on a change so focus and screen readers are not disturbed.
+  const refresh = () => {
+    const items = withSoldOut(todaysMenu(MENU, new Date().toLocaleDateString('en-CA')), readSoldOut());
+    if (JSON.stringify(items) !== shown) { shown = JSON.stringify(items); renderMenu(document.getElementById('menu'), items); }
+  };
+  refresh();
+  setInterval(refresh, 5000);
+  addEventListener('storage', refresh);
+}
