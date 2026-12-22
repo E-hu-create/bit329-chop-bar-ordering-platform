@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chop Bar — Today's Menu</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f2f4f3; color: #222; }
+    header { background: #b5451b; color: #fff; padding: 16px 20px; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    #menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; padding: 20px; }
+    .meal { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px #0002; position: relative; }
+    .photo { font-size: 3rem; text-align: center; background: #e8efe9; border-radius: 8px; padding: 12px 0; }
+    .meal h2 { font-size: 1rem; margin: 10px 0 4px; }
+    .price { font-weight: bold; margin: 0 0 10px; }
+    .sold-out { opacity: .6; }
+    .badge { position: absolute; top: 10px; right: 10px; background: #c62828; color: #fff; font-size: .75rem; padding: 3px 8px; border-radius: 12px; }
+    button { width: 100%; padding: 8px; border: 0; border-radius: 6px; background: #2e7d32; color: #fff; font-size: 1rem; cursor: pointer; }
+    button:disabled { background: #999; cursor: not-allowed; }
+    .empty { grid-column: 1 / -1; text-align: center; font-size: 1.1rem; padding: 40px; }
+  </style>
+</head>
+<body>
+  <header><h1>Today's Chop Bar Menu</h1></header>
+  <main id="menu" aria-live="polite"></main>
+  <script src="menu-data.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>
